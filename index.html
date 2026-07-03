@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sleep">
+<title>Sleep Routine — 9 to 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0f1420;
+    --night-2: #171e2f;
+    --night-3: #212a40;
+    --dusk: #7fa8d9;
+    --dawn: #e8a678;
+    --cream: #f4f1ea;
+    --cream-dim: #a8a9ad;
+    --line: rgba(244,241,234,0.1);
+    --line-strong: rgba(244,241,234,0.18);
+    --success: #8fb996;
+    --success-dim: rgba(143,185,150,0.15);
+    --partial: #e8a678;
+    --partial-dim: rgba(232,166,120,0.15);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse 120% 80% at 50% -10%, var(--night-3), var(--night) 60%);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 48px 20px 80px;
+  }
+  .wrap { width: 100%; max-width: 480px; }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dusk);
+    margin: 0 0 8px;
+    font-weight: 500;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1.15;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .sub {
+    font-size: 14px;
+    color: var(--cream-dim);
+    margin: 0 0 36px;
+  }
+
+  .horizon {
+    position: relative;
+    height: 64px;
+    border-radius: 12px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    background: linear-gradient(90deg, #0a0e18 0%, #1c2440 40%, #3a3560 65%, #7a5a5a 82%, #c98a5e 100%);
+  }
+  .horizon-fill {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 0%;
+    background: rgba(15,20,32,0.72);
+    transition: width 0.6s ease;
+    border-right: 1px solid rgba(244,241,234,0.3);
+  }
+  .horizon-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--cream);
+    text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .stat {
+    background: var(--night-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 12px;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--cream-dim);
+    margin: 0 0 4px;
+    letter-spacing: 0.02em;
+  }
+  .stat-value {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .card {
+    background: var(--night-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 28px;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .card-top p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .status-pill {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    color: var(--cream-dim);
+    background: rgba(244,241,234,0.06);
+  }
+  .status-pill.complete { color: var(--success); background: var(--success-dim); }
+  .status-pill.partial { color: var(--partial); background: var(--partial-dim); }
+
+  .btn-row { display: flex; gap: 10px; }
+  button.toggle {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button.toggle:hover { border-color: var(--dusk); }
+  button.toggle:active { transform: scale(0.98); }
+  button.toggle.on {
+    background: var(--success-dim);
+    border-color: var(--success);
+    color: var(--success);
+  }
+  button.toggle svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .cal-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cream-dim);
+    margin: 0 0 12px;
+  }
+  .calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+  }
+  .cal-dow {
+    font-size: 10px;
+    color: var(--cream-dim);
+    text-align: center;
+    padding: 4px 0;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    color: var(--cream-dim);
+  }
+  .cal-day.complete { background: var(--success-dim); border-color: var(--success); color: var(--success); }
+  .cal-day.partial { background: var(--partial-dim); border-color: var(--partial); color: var(--partial); }
+  .cal-day.today { box-shadow: 0 0 0 1.5px var(--cream) inset; }
+  .cal-day.empty { border: none; }
+
+  .footnote {
+    font-size: 12px;
+    color: var(--cream-dim);
+    text-align: center;
+    margin-top: 32px;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Habit tracker</p>
+  <h1>Sleep, on schedule.</h1>
+  <p class="sub">In bed by 9:00 PM · Up at 4:00 AM</p>
+
+  <div class="horizon">
+    <div class="horizon-fill" id="horizon-fill"></div>
+    <div class="horizon-label" id="horizon-label">Night 0</div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat">
+      <p class="stat-label">Streak</p>
+      <p class="stat-value" id="streak-num">0</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">Best</p>
+      <p class="stat-value" id="best-num">0</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">Total</p>
+      <p class="stat-value" id="total-num">0</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <p>Today</p>
+      <span class="status-pill" id="today-status">Not logged</span>
+    </div>
+    <div class="btn-row">
+      <button class="toggle" id="btn-bed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        In bed by 9
+      </button>
+      <button class="toggle" id="btn-wake">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        Up by 4
+      </button>
+    </div>
+  </div>
+
+  <p class="cal-label" id="cal-label">This month</p>
+  <div class="calendar" id="calendar"></div>
+
+  <p class="footnote">Saved on this device, in this browser.<br>Bookmark this page or add it to your home screen to check in daily.</p>
+</div>
+
+<script>
+(function(){
+  const KEY = 'sleep-tracker-log';
+  let log = {};
+
+  function todayKey(){
+    const d = new Date();
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  }
+  function dateKey(y,m,d){
+    return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  }
+  function load(){
+    try {
+      const raw = localStorage.getItem(KEY);
+      log = raw ? JSON.parse(raw) : {};
+    } catch(e) { log = {}; }
+  }
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(log)); } catch(e) {}
+  }
+  function computeStreak(){
+    let streak = 0;
+    let d = new Date();
+    while(true){
+      const k = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      const entry = log[k];
+      if(entry && entry.bed && entry.wake){ streak++; d.setDate(d.getDate()-1); }
+      else break;
+    }
+    return streak;
+  }
+  function computeBestStreak(){
+    const keys = Object.keys(log).filter(k => log[k].bed && log[k].wake).sort();
+    if(keys.length === 0) return 0;
+    let best = 1, cur = 1;
+    for(let i=1;i<keys.length;i++){
+      const diff = (new Date(keys[i]) - new Date(keys[i-1])) / 86400000;
+      cur = diff === 1 ? cur+1 : 1;
+      if(cur > best) best = cur;
+    }
+    return best;
+  }
+  function render(){
+    const tKey = todayKey();
+    const entry = log[tKey] || {bed:false, wake:false};
+    const streak = computeStreak();
+
+    document.getElementById('streak-num').textContent = streak;
+    document.getElementById('best-num').textContent = computeBestStreak();
+    document.getElementById('total-num').textContent = Object.values(log).filter(e=>e.bed&&e.wake).length;
+
+    const pct = Math.min(streak / 21 * 100, 100);
+    document.getElementById('horizon-fill').style.width = (100-pct) + '%';
+    document.getElementById('horizon-label').textContent = streak === 0 ? 'Night 1 starts tonight' : ('Night ' + streak + (streak >= 21 ? ' — automatic' : ''));
+
+    const pill = document.getElementById('today-status');
+    pill.className = 'status-pill';
+    if(entry.bed && entry.wake){ pill.textContent = 'Complete'; pill.classList.add('complete'); }
+    else if(entry.bed || entry.wake){ pill.textContent = 'In progress'; pill.classList.add('partial'); }
+    else { pill.textContent = 'Not logged'; }
+
+    document.getElementById('btn-bed').classList.toggle('on', !!entry.bed);
+    document.getElementById('btn-wake').classList.toggle('on', !!entry.wake);
+
+    const now = new Date();
+    const y = now.getFullYear(), m = now.getMonth();
+    document.getElementById('cal-label').textContent = now.toLocaleString('en-US',{month:'long', year:'numeric'});
+    const daysInMonth = new Date(y, m+1, 0).getDate();
+    const firstDay = new Date(y, m, 1).getDay();
+    const cal = document.getElementById('calendar');
+    cal.innerHTML = '';
+    ['S','M','T','W','T','F','S'].forEach(l=>{
+      const el = document.createElement('div');
+      el.className = 'cal-dow';
+      el.textContent = l;
+      cal.appendChild(el);
+    });
+    for(let i=0;i<firstDay;i++){
+      const el = document.createElement('div');
+      el.className = 'cal-day empty';
+      cal.appendChild(el);
+    }
+    for(let d=1; d<=daysInMonth; d++){
+      const k = dateKey(y,m,d);
+      const e = log[k];
+      const el = document.createElement('div');
+      el.className = 'cal-day';
+      if(k === tKey) el.classList.add('today');
+      if(e && e.bed && e.wake) el.classList.add('complete');
+      else if(e && (e.bed || e.wake)) el.classList.add('partial');
+      el.textContent = d;
+      cal.appendChild(el);
+    }
+  }
+  document.getElementById('btn-bed').addEventListener('click', function(){
+    const k = todayKey();
+    if(!log[k]) log[k] = {bed:false, wake:false};
+    log[k].bed = !log[k].bed;
+    save(); render();
+  });
+  document.getElementById('btn-wake').addEventListener('click', function(){
+    const k = todayKey();
+    if(!log[k]) log[k] = {bed:false, wake:false};
+    log[k].wake = !log[k].wake;
+    save(); render();
+  });
+  load(); render();
+})();
+</script>
+</body>
+</html>
